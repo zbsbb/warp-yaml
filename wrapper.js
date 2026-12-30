@@ -1,0 +1,1 @@
+import worker from "./_worker.js"; export default { async fetch(req, env, ctx) { try { return await worker.fetch(req, env, ctx); } catch (e) { console.error(e); return new Response("ERR " + ((e && e.stack) || e), { status: 500, headers: { "content-type": "text/plain" } }); } }, async scheduled(event, env, ctx) { if (worker.scheduled) return worker.scheduled(event, env, ctx); } };
